@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红军长征之路</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>红军长征之路</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#levels">选择关卡</a></li>
+                    <li><a href="#story">长征故事</a></li>
+                    <li><a href="#videos">视频回顾</a></li>
+                    <li><a href="#map">长征路线</a></li>
+                    <li><a href="#stats" onclick="event.preventDefault(); showGameStats();">游戏统计</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2>重走长征路</h2>
+                <p>体验那段艰苦卓绝的历史征程，感受革命先辈的不屈精神</p>
+                <button class="btn-primary" onclick="startGame()">开始游戏</button>
+            </div>
+        </section>
+
+        <section id="levels" class="levels-section">
+            <div class="container">
+                <h2>选择关卡</h2>
+                <div class="level-selector">
+                    <div class="level-card" onclick="selectLevel(1)">
+                        <div class="level-number">第1关</div>
+                        <h3>瑞金出发</h3>
+                        <p>突破封锁，踏上征程</p>
+                        <div class="level-status" id="level1-status">未解锁</div>
+                    </div>
+                    <div class="level-card" onclick="selectLevel(2)">
+                        <div class="level-number">第2关</div>
+                        <h3>遵义转折</h3>
+                        <p>确立方向，扭转局势</p>
+                        <div class="level-status" id="level2-status">锁定</div>
+                    </div>
+                    <div class="level-card" onclick="selectLevel(3)">
+                        <div class="level-number">第3关</div>
+                        <h3>胜利会师</h3>
+                        <p>抵达陕北，长征胜利</p>
+                        <div class="level-status" id="level3-status">锁定</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="story">
+            <div class="container">
+                <h2>长征历史</h2>
+                <p>1934年10月，第五次反"围剿"失败后，中央主力红军为摆脱国民党军队的包围追击，被迫实行战略性转移，退出中央根据地，进行长征。</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>1934年10月</h3>
+                        <p>红军从江西瑞金出发</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>1935年1月</h3>
+                        <p>遵义会议召开</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>1935年10月</h3>
+                        <p>中央红军到达陕北</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos">
+            <div class="container">
+                <h2>长征视频回顾</h2>
+                <div class="video-container">
+                    <video id="historicalVideo" controls poster="poster.jpg">
+                        <source src="changzheng.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                    <div class="video-controls">
+                        <button id="playBtn" onclick="togglePlay()">播放</button>
+                        <button onclick="changeVideo('doc')">纪录片</button>
+                        <button onclick="changeVideo('animation')">动画片</button>
+                        <button onclick="changeVideo('battle')">战斗场景</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="map">
+            <div class="container">
+                <h2>长征路线图</h2>
+                <div class="map-container">
+                    <img src="map.jpg" alt="长征路线图">
+                    <div class="route-points">
+                        <span class="point" data-location="瑞金">瑞金</span>
+                        <span class="point" data-location="遵义">遵义</span>
+                        <span class="point" data-location="泸定桥">泸定桥</span>
+                        <span class="point" data-location="腊子口">腊子口</span>
+                        <span class="point" data-location="吴起镇">吴起镇</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 红军长征之路游戏. 致敬革命先烈</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="history_content.js"></script>
+    <script src="levels.js"></script>
+    <script src="state_pattern.js"></script>
+    <script src="factory_pattern.js"></script>
+    <script src="observer_pattern.js"></script>
+    <script src="singleton_pattern.js"></script>
+    <script src="troop_animation_fixed.js"></script>
+</body>
+</html>

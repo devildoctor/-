@@ -1,0 +1,644 @@
+/* 红军长征主题样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SimSun', '宋体', serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(to bottom, #8B0000, #FFFFFF);
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 头部样式 */
+header {
+    background-color: rgba(139, 0, 0, 0.9); /* 深红色 */
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 1.5rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #FFD700; /* 金色高亮 */
+}
+
+/* 主要内容区域 */
+main {
+    min-height: calc(100vh - 120px);
+}
+
+/* 英雄区域 */
+.hero-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('hero-bg.jpg') no-repeat center center/cover;
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4); /* 暗化背景 */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.btn-primary {
+    background-color: #8B0000; /* 深红色 */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background-color: #A52A2A; /* 稍浅的红色 */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 内容区域通用样式 */
+section {
+    padding: 4rem 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: #8B0000;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 3px;
+    background: #8B0000;
+    margin: 10px auto;
+}
+
+/* 长征历史部分 */
+#story {
+    background-color: #f8f8f8;
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.timeline-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 250px;
+    border-left: 4px solid #8B0000;
+}
+
+.timeline-item h3 {
+    color: #8B0000;
+    margin-bottom: 0.5rem;
+}
+
+/* 视频区域 */
+#videos {
+    background-color: #fff;
+}
+
+.video-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.video-controls {
+    margin-top: 1rem;
+}
+
+.video-controls button {
+    background-color: #8B0000;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.video-controls button:hover {
+    background-color: #A52A2A;
+}
+
+/* 地图区域 */
+#map {
+    background-color: #f0f0f0;
+}
+
+.map-container {
+    position: relative;
+    text-align: center;
+}
+
+.map-container img {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.route-points {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.point {
+    position: absolute;
+    background: #8B0000;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    pointer-events: auto;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.point:hover {
+    background: #A52A2A;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* 瑞金 */
+[data-location="瑞金"] { top: 30%; left: 60%; }
+
+/* 遵义 */
+[data-location="遵义"] { top: 50%; left: 55%; }
+
+/* 泸定桥 */
+[data-location="泸定桥"] { top: 45%; left: 65%; }
+
+/* 腊子口 */
+[data-location="腊子口"] { top: 40%; left: 75%; }
+
+/* 吴起镇 */
+[data-location="吴起镇"] { top: 35%; left: 80%; }
+
+/* 页脚 */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* 关卡选择界面 */
+.levels-section {
+    background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+    padding: 4rem 0;
+}
+
+.level-selector {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.level-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    width: 280px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #ddd;
+}
+
+.level-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    border-color: #8B0000;
+}
+
+.level-card h3 {
+    color: #8B0000;
+    margin: 1rem 0;
+}
+
+.level-number {
+    background: #8B0000;
+    color: white;
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.level-status {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.level-status.completed {
+    color: #28a745;
+}
+
+.level-status.available {
+    color: #007bff;
+}
+
+.level-status.locked {
+    color: #dc3545;
+}
+
+/* 游戏界面样式 */
+.game-area {
+    min-height: 100vh;
+    background: #f8f8f8;
+    padding: 1rem;
+}
+
+.level-header {
+    background: #8B0000;
+    color: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+}
+
+.stats-bar {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+}
+
+.level-content {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-top: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.narrative-box {
+    background: #f0f8ff;
+    border-left: 4px solid #8B0000;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.game-scene {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 2rem 0;
+    min-height: 200px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.scene-element {
+    background: #e9ecef;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 120px;
+    border: 1px solid #dee2e6;
+}
+
+.action-buttons {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.action-buttons button {
+    background: #8B0000;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    margin: 0 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.action-buttons button:hover {
+    background: #A52A2A;
+}
+
+.progress-bar {
+    margin-top: 2rem;
+}
+
+.progress-text {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.progress-fill {
+    height: 20px;
+    background: #8B0000;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+/* 第二关辩论场景 */
+.debate-scene {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.character {
+    background: #e9ecef;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+.decision-area {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.decision-area button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    margin: 0 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.decision-area button:hover {
+    background: #0056b3;
+}
+
+/* 第三关最终场景 */
+.final-scene {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 2rem 0;
+    min-height: 200px;
+}
+
+.terrain {
+    background: #f0f0f0;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 120px;
+    border: 1px solid #ccc;
+}
+
+.final-actions {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.final-actions button {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    margin: 0 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.final-actions button:hover {
+    background: #218838;
+}
+
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-buttons {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.modal-buttons button {
+    background: #8B0000;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    margin: 0 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.modal-buttons button:hover {
+    background: #A52A2A;
+}
+
+/* 部队动画样式 */
+.troop-soldier {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: inline-block;
+    margin: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.troop-soldier:hover {
+    transform: scale(1.2);
+    z-index: 101;
+}
+
+/* 游戏场景容器 */
+.game-scene {
+    position: relative;
+    overflow: visible;
+    min-height: 200px;
+}
+
+/* 足迹效果 */
+.footprint {
+    position: absolute;
+    opacity: 0.5;
+    font-size: 12px;
+    z-index: 99;
+    pointer-events: none;
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 0.5; }
+    to { opacity: 0; }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav ul {
+        margin-top: 1rem;
+        justify-content: center;
+    }
+    
+    nav ul li {
+        margin: 0 0.8rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .timeline {
+        flex-direction: column;
+    }
+    
+    section {
+        padding: 2rem 0;
+    }
+}
